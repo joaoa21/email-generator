@@ -10,14 +10,17 @@ const NOT_FOUND = `<!doctype html><html lang="pt-BR"><meta charset="utf-8">
 export default async (req, context) => {
   const code = String(context.params.code || "").toLowerCase();
   const store = getStore("wa-links");
-  const entry = CODE_RE.test(code) ? await store.get(code, { type: "json" }) : null;
+  // a leitura rápida demora a enxergar um link recém-criado: se não achar, confere na origem
+  const fresh = () => store.get(code, { type: "json", consistency: "strong" });
+  const entry = CODE_RE.test(code) ? (await store.get(code, { type: "json" })) || (await fresh()) : null;
 
   if (!entry) {
     return new Response(NOT_FOUND, { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
   }
 
   // conta o clique sem atrasar o redirecionamento
-  const count = store.setJSON(code, { ...entry, clicks: (entry.clicks || 0) + 1 });
+  // (soma sobre o valor da origem: a leitura rápida pode trazer um total antigo)
+  const count = fresh().then((now) => store.setJSON(code, { ...(now || entry), clicks: ((now || entry).clicks || 0) + 1 }));
   if (context.waitUntil) context.waitUntil(count);
   else await count;
 
