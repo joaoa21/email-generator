@@ -16,6 +16,6 @@
 ## Fatos
 
 - Idioma: português do Brasil.
-- Preço: plano Pro por R$ 59,90 por mês, com tudo liberado nas duas ferramentas.
+- Preço: uso sem custo nas duas ferramentas, sem cadastro.
 - Privacidade: o e-mail montado fica salvo só no navegador de quem usa; o servidor guarda apenas número e mensagem dos links curtos de WhatsApp.
 - Compatibilidade do e-mail: Gmail, Outlook (incluindo o clássico para Windows), Apple Mail, celular e ESPs como Mailchimp, RD Station e Brevo.
